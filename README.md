@@ -1,6 +1,6 @@
 # Stock Price Prediction System
 
-Machine Learning based stock direction prediction system using:
+Machine Learning based stock direction predictor using:
 
 - Random Forest
 - Logistic Regression
@@ -10,10 +10,4 @@ Features:
 - Real-time stock data
 - Technical indicators
 - Confusion matrix
-- Prediction visualization
-
-Built with:
-- Python
-- Streamlit
-- Scikit-learn
-- Yahoo Finance API
+- Prediction dashboard
