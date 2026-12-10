@@ -21,18 +21,18 @@ from sklearn.preprocessing import StandardScaler
 # ---------------- Page Config ----------------
 st.set_page_config(page_title="Stock Direction Predictor", layout="wide")
 
-st.title("📈 Stock Direction Prediction - Algorithm Comparison")
+st.title("Stock Direction Prediction - Algorithm Comparison")
 st.markdown("Compare **Naive Bayes, Logistic Regression, and Random Forest**")
 st.markdown("---")
 
 # ---------------- Sidebar ----------------
-st.sidebar.header("⚙️ Settings")
+st.sidebar.header("Settings")
 
 symbol = st.sidebar.text_input("Stock Symbol", "AAPL")
 start_date = st.sidebar.date_input("Start Date")
 end_date = st.sidebar.date_input("End Date")
 
-run_button = st.sidebar.button("🚀 Run Model")
+run_button = st.sidebar.button("Run Model")
 
 # ---------------- Main Logic ----------------
 if run_button:
@@ -96,7 +96,7 @@ if run_button:
             predictions[name] = y_pred
 
     # -------- Display Scores --------
-    st.markdown("### 📊 Algorithm Accuracy Comparison")
+    st.markdown("### Algorithm Accuracy Comparison")
 
     score_df = pd.DataFrame({
         "Algorithm": scores.keys(),
@@ -104,7 +104,7 @@ if run_button:
     }).sort_values(by="Accuracy (%)", ascending=False)
 
     # -------- Clean Algorithm Comparison Layout --------
-    st.markdown("### 📊 Algorithm Performance Comparison")
+    st.markdown("### Algorithm Performance Comparison")
 
     col1, col2, col3 = st.columns(3)
 
@@ -113,17 +113,17 @@ if run_button:
 
     with col1:
         st.metric(
-            label="🧠 Naive Bayes",
+            label="Naive Bayes",
             value=f"{scores['Naive Bayes']*100:.2f}%"
     )
     with col2:
         st.metric(
-            label="📊 Logistic Regression",
+            label="Logistic Regression",
             value=f"{scores['Logistic Regression']*100:.2f}%"
     )
     with col3:
         st.metric(
-            label="🌳 Random Forest",
+            label="Random Forest",
             value=f"{scores['Random Forest']*100:.2f}%"
     )
 
@@ -131,10 +131,10 @@ if run_button:
     best_model_name = max(scores, key=scores.get)
     best_accuracy = scores[best_model_name]
 
-    st.success(f"🏆 Best Algorithm: **{best_model_name}** ({best_accuracy*100:.2f}%)")
+    st.success(f"Best Algorithm: **{best_model_name}** ({best_accuracy*100:.2f}%)")
 
     # -------- Confusion Matrix of Best Model --------
-    st.markdown("### 📊 Confusion Matrix (Best Model)")
+    st.markdown("### Confusion Matrix (Best Model)")
 
     best_predictions = predictions[best_model_name]
 
@@ -143,7 +143,7 @@ if run_button:
     st.pyplot(fig_cm)
 
     # -------- Actual vs Predicted Graph --------
-    st.markdown("### 📈 Actual vs Predicted Market Growth Curve")
+    st.markdown("### Actual vs Predicted Market Growth Curve")
     
     actual_binary = y_test.values
     predicted_binary = best_predictions
@@ -184,7 +184,7 @@ if run_button:
     st.pyplot(fig)
 
     # -------- Latest Prediction --------
-    st.markdown("### 📌 Latest Prediction (Using Best Model)")
+    st.markdown("### Latest Prediction (Using Best Model)")
 
     latest_features = X.tail(1)
 
@@ -195,10 +195,10 @@ if run_button:
     latest_prediction = final_model.predict(latest_features)[0]
 
     if latest_prediction == 1:
-        st.success("📈 STOCK WILL GO UP")
+        st.success("STOCK WILL GO UP")
     else:
-        st.error("📉 STOCK WILL GO DOWN")
+        st.error("STOCK WILL GO DOWN")
 
     # -------- Raw Data --------
-    with st.expander("📂 Show Raw Data"):
+    with st.expander("Show Raw Data"):
         st.dataframe(data)
